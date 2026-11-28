@@ -1,0 +1,17 @@
+.theme-titan { --bd1: #3a2214; --bd2: #070504; --accent: #c8792b; }
+.theme-titan[data-scene="intro"] .lb, .theme-titan[data-scene="transit"] .lb { height: 9.5%; }
+.theme-titan[data-scene="choice"] .lb { height: 4%; }
+
+.theme-titan .opt { font-family: 'Noto Serif KR', serif; font-weight: 900; }
+.theme-titan .opt-label { font-size: clamp(17px, 5vw, 21px); letter-spacing: .02em; color: #f6ead6; text-shadow: 0 2px 0 rgba(0, 0, 0, .6), 0 0 18px rgba(0, 0, 0, .9), 0 0 2px #000; padding-top: 6px; border-top: 1px solid rgba(232, 150, 70, .55); }
+.theme-titan .opt.is-picked .opt-label { color: #ffd9a0; text-shadow: 0 0 20px rgba(255, 170, 80, .8), 0 2px 0 #000; }
+.theme-titan .opt.is-dropped { opacity: .15; transition: opacity .3s; }
+
+.theme-titan .result { --ok: #ffe2b0; color: #fff1dc; }
+.theme-titan .r-date { display: flex; flex-direction: column; align-items: center; font-family: 'Noto Serif KR', serif; }
+.theme-titan .r-md { font-size: clamp(84px, 27vw, 118px); font-weight: 900; line-height: .95; letter-spacing: -.02em; color: #ffcf8a; text-shadow: 0 0 40px rgba(255, 170, 80, .45), 0 4px 0 rgba(60, 30, 10, .6); }
+.theme-titan .r-dow { margin-top: 12px; font-size: 19px; font-weight: 600; letter-spacing: .32em; color: #f5dcb5; }
+.theme-titan .r-line { margin: 30px 0 0; font-size: 16px; line-height: 1.6; color: rgba(255, 236, 210, .86); }
+.theme-titan .btn-ig, .theme-titan .btn-main { background: #ffcf8a; color: #2a1608; font-weight: 700; box-shadow: 0 8px 30px rgba(255, 170, 80, .3); }
+.theme-titan .result .btn-ghost { border-color: rgba(255, 220, 170, .3); color: rgba(255, 236, 210, .8); }
+.theme-titan .d-title { font-size: 20px; color: #e7ddd0; margin: 0; }

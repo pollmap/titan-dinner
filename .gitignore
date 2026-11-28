@@ -1,0 +1,8 @@
+node_modules
+dist
+test-results
+playwright-report
+.vercel
+.env*
+tests/screens/_*.png
+tests/results.json
