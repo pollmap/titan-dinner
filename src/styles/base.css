@@ -16,7 +16,7 @@ body { color: var(--ink); font-family: 'Gowun Batang', 'Apple SD Gothic Neo', 'N
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 
 #backdrop { position: fixed; inset: 0; display: none; }
-#stage { position: relative; width: var(--stage-w); height: var(--stage-h); margin: 0 auto; overflow: hidden; touch-action: none; background: #000; isolation: isolate; }
+#stage { position: relative; width: var(--stage-w); height: var(--stage-h); margin: 0 auto; overflow: hidden; overflow: clip; touch-action: none; background: #000; isolation: isolate; }
 #cv { position: absolute; inset: 0; display: block; }
 
 /* PC: 세로 폰 프레임 9:19.5 */
@@ -37,7 +37,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .ui-intro, .ui-transit { pointer-events: none; }
 
 #snd { position: absolute; top: calc(var(--safe-t) + 12px); right: 12px; z-index: 8; width: 38px; height: 38px; border-radius: 50%; font-size: 16px; background: rgba(0, 0, 0, .28); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: .75; }
-#yt-wrap { position: absolute; left: 0; bottom: 0; width: 200px; height: 200px; opacity: .001; pointer-events: none; z-index: 0; overflow: hidden; }
+#yt-wrap:not(.vid-band) { position: absolute; left: 0; bottom: 0; width: 200px; height: 200px; opacity: .001; pointer-events: none; z-index: 0; overflow: hidden; }
+/* 공식 영상 배경 밴드: 가로로 넓게 크롭, 위·아래 가장자리는 그려진 세계로 페이드 */
+.vid-band { position: absolute; left: 0; bottom: 0; width: 200px; height: 200px; opacity: .001; pointer-events: none; z-index: 0; overflow: hidden; }
+.has-video .vid-band { left: 50%; bottom: auto; top: var(--vid-top, 8%); width: var(--vid-w, 172%); height: auto; aspect-ratio: 16 / 9; transform: translateX(-50%); opacity: 0; transition: opacity .9s ease;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 70%, transparent 100%); }
+/* 유튜브 제목줄·로고·자막이 안 보이게 영상 자체를 한 번 더 확대해 크롭 */
+.has-video .vid-band iframe { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; border: 0; transform: scale(1.38); }
+.has-video[data-scene="intro"] .vid-band, .has-video[data-scene="choice"] .vid-band, .has-video[data-scene="transit"] .vid-band { opacity: 1; }
+.has-video[data-scene="choice"] .vid-band { opacity: .92; }
+.vid-mock { position: absolute; inset: 0; background: repeating-linear-gradient(135deg, #555 0 18px, #666 18px 36px); color: #fff; display: flex; align-items: center; justify-content: center; font: 14px system-ui; }
 #rotate { display: none; position: fixed; inset: 0; z-index: 50; background: #000; align-items: center; justify-content: center; font-size: 18px; letter-spacing: .1em; }
 @media (orientation: landscape) and (max-height: 520px) { #rotate { display: flex; } }
 

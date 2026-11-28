@@ -218,7 +218,8 @@ export function createNeonRenderer(view, { state }) {
     for (const tl of tiles) tl.i *= 0.9;
   }
 
-  function signAnchor(side) { return { x: side === 'left' ? W * 0.27 : W * 0.73, y: H * 0.135 }; }
+  const videoMode = () => document.body.classList.contains('has-video');
+  function signAnchor(side) { return { x: side === 'left' ? W * 0.27 : W * 0.73, y: videoMode() ? H * 0.775 : H * 0.135 }; }
 
   function draw(ctx, S, dt, v) {
     clock += dt;
@@ -290,6 +291,7 @@ export function createNeonRenderer(view, { state }) {
   }
 
   return {
+    shake: () => ({ x: cam.sx * 0.6, y: cam.sy * 0.6 }),
     resize,
     enter(scene) {
       if (scene === 'intro') { pointSide = null; pointK = 0; sync = 0; parts.clear(); for (const tl of tiles) { tl.i = 0; tl.base = 0; } }

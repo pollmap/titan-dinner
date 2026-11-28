@@ -20,6 +20,15 @@ export function runApp(theme) {
   const stageEl = $('#stage');
   const ui = $('#ui');
   const music = createMusic(theme.id, cfg);
+  // 공식 영상을 배경 밴드로 노출 (재생이 확인된 경우에만)
+  const ytWrap = $('.vid-band');
+  stageEl.addEventListener('scroll', () => { stageEl.scrollLeft = 0; stageEl.scrollTop = 0; }); // 넓은 영상 밴드 때문에 생기는 스크롤 방지
+  let videoOn = false;
+  music.on((e) => {
+    if (e.type === 'visual' && !params.has('novideo')) { videoOn = true; document.body.classList.add('has-video'); layoutChoice(); }
+    if (e.type === 'fallback') { state.fallback = e.reason; if (ytWrap && ytWrap.id === 'yt-wrap') { videoOn = false; document.body.classList.remove('has-video'); ytWrap.style.transform = ''; layoutChoice(); } }
+  });
+  if (params.get('video') === 'mock') { videoOn = true; document.body.classList.add('has-video'); const m = document.createElement('div'); m.className = 'vid-mock'; m.textContent = 'OFFICIAL VIDEO'; ytWrap.appendChild(m); } // 스크린샷용
   const state = { scene: 'tap', t: 0, side: null, choice: null, startedAt: 0, perfT0: performance.now(), song: 0 };
   window.__td = state; // 테스트용 관찰
   const debug = params.get('debug');
@@ -34,6 +43,8 @@ export function runApp(theme) {
     advance(dt);
     state.beat = beatPos();
     renderer.draw(ctx, state, dt, view);
+    // 영상 밴드도 카메라 흔들림을 같이 받는다
+    if (videoOn && ytWrap && renderer.shake) { const s = renderer.shake(); ytWrap.style.transform = `translate(calc(-50% + ${s.x.toFixed(1)}px), ${s.y.toFixed(1)}px)`; }
   });
   renderer = theme.createRenderer(stage.view, { music, state });
   stage.onResize((v) => { renderer.resize(v); layoutChoice(); });

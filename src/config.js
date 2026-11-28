@@ -22,17 +22,27 @@ export const MUSIC = {
     BUILDUP_SEC: 3, // 첫 '쿵'이 맞을 지점 (재생 시작 기준 절대 초)
     LOOP: [8, 14], // 선택 대기 중 반복할 긴장 구간
     DROP_SEC: 30, // 선택 순간 점프할 클라이맥스
-    CREDIT: 'BGM — ətˈæk 0N tάɪtn <TFSv> · 進撃の巨人 Official',
+    // 화면에 깔리는 공식 영상(음소거). 음악 영상은 정지 타이틀 카드라 영상은 PV를 쓴다.
+    VISUAL_VIDEO_ID: '_svSx15nFJU', // 進撃の巨人 Official — The Final Season ダイジェストPV
+    VISUAL_START: 161.3, // 인트로 9.7초(눈 점등)에 눈 클로즈업(≈171s)이 오도록
+    VISUAL_LOOP: [165.5, 173], // 선택 대기: 눈 클로즈업 구간만 반복
+    VISUAL_DROP: 318.5, // 선택 순간: 폭발 컷
+    CREDIT: 'BGM — ətˈæk 0N tάɪtn <TFSv> · 映像 — The Final Season ダイジェストPV · 進撃の巨人 Official',
   },
   neon: {
     BGM_MODE: 'youtube',
     YOUTUBE_VIDEO_ID: 'D968qfUZMUE', // A2O WORLD — A2O LITE 'NEON' Official Video
-    BGM_START_SEC: 0, // "분석 중" 2초 전쯤
-    ANALYZE_SEC: 2, // "분석 중" 파트 시작
-    LOOP: [2, 9], // 선택 대기 중 반복할 구간 ("분석 중" 마디)
-    DROP_SEC: 10, // 후렴 시작 (선택 순간 점프)
+    // 공식 MV 자막으로 측정: 47.9s "분석 중"(영) + 시리 랩, 58.6s 첫 후렴
+    BGM_START_SEC: 45.5, // 인트로 2초 → "분석 중" 직전
+    ANALYZE_SEC: 47.5, // "분석 중" 파트 시작
+    LOOP: [46.5, 57.6], // 선택 대기 중 반복: 분석 중 → 프리코러스
+    DROP_SEC: 58.6, // 후렴 "We are neon and beyond" (선택 순간 점프)
     BPM: 120,
     BEAT0: 0, // 아무 박 하나의 절대 초 (위상 맞춤)
+    // 화면용: 같은 MV를 음소거로 한 번 더 띄우고 음악 시계에 맞춰 따라가게 한다 (모바일 일시정지 아이콘 회피)
+    VISUAL_VIDEO_ID: 'D968qfUZMUE',
+    VISUAL_START: 45.5,
+    VISUAL_SYNC: true,
     CREDIT: "BGM — A2O LITE 'NEON' · A2O WORLD Official",
   },
 };

@@ -15,3 +15,4 @@
 .theme-titan .btn-ig, .theme-titan .btn-main { background: #ffcf8a; color: #2a1608; font-weight: 700; box-shadow: 0 8px 30px rgba(255, 170, 80, .3); }
 .theme-titan .result .btn-ghost { border-color: rgba(255, 220, 170, .3); color: rgba(255, 236, 210, .8); }
 .theme-titan .d-title { font-size: 20px; color: #e7ddd0; margin: 0; }
+.theme-titan { --vid-top: 7%; }

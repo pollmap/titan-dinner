@@ -7,7 +7,8 @@ export function runCalibrate(themeId, cfg) {
   Object.assign(wrap.style, { opacity: 1, width: '100%', height: '220px', position: 'relative', pointerEvents: 'auto' });
   const ui = document.getElementById('ui');
   ui.style.cssText = 'position:absolute;inset:230px 0 0;padding:14px;font:14px system-ui;color:#eee;overflow:auto;touch-action:auto';
-  const yt = createYouTube('yt', cfg.YOUTUBE_VIDEO_ID, 0);
+  const vid = new URLSearchParams(location.search).get('vid') || cfg.YOUTUBE_VIDEO_ID;
+  const yt = createYouTube('yt', vid, 0);
   const marks = [];
   const keys = themeId === 'neon' ? ['ANALYZE_SEC (분석 중 시작)', 'DROP_SEC (후렴 시작)', 'BEAT (박 4번 이상)'] : ['BUILDUP_SEC (쿵을 맞출 묵직한 박)', 'DROP_SEC (클라이맥스)', 'LOOP 끝 (선택 대기 반복 끝)'];
   ui.innerHTML = `<p><b>${themeId.toUpperCase()} 큐 측정</b> · 영상 ${cfg.YOUTUBE_VIDEO_ID}</p>

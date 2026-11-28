@@ -17,7 +17,7 @@ function loadApi() {
   return apiPromise;
 }
 
-export function createYouTube(elId, videoId, startSec) {
+export function createYouTube(elId, videoId, startSec, opts = {}) {
   const st = { player: null, ready: false, playing: false, failed: false, listeners: [] };
   loadApi().then((YT) => {
     st.player = new YT.Player(elId, {
@@ -26,10 +26,10 @@ export function createYouTube(elId, videoId, startSec) {
       height: 200,
       playerVars: {
         playsinline: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, modestbranding: 1,
-        iv_load_policy: 3, start: Math.floor(startSec), origin: location.origin,
+        iv_load_policy: 3, cc_load_policy: 0, start: Math.floor(startSec), origin: location.origin, mute: opts.muted ? 1 : 0,
       },
       events: {
-        onReady: () => { st.ready = true; },
+        onReady: () => { st.ready = true; if (opts.muted) try { st.player.mute(); } catch {} },
         onStateChange: (e) => {
           st.playing = e.data === YT.PlayerState.PLAYING;
           st.listeners.forEach((f) => f(e.data));
@@ -48,7 +48,9 @@ export function createYouTube(elId, videoId, startSec) {
       const p = st.player; if (!p || !st.ready) return false;
       try {
         if (typeof at === 'number') p.seekTo(at, true);
-        p.unMute(); p.setVolume(100); p.playVideo();
+        if (opts.muted) p.mute(); else { p.unMute(); p.setVolume(100); }
+        p.playVideo();
+        try { p.unloadModule('captions'); p.unloadModule('cc'); } catch {}
         return true;
       } catch { return false; }
     },

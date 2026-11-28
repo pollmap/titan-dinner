@@ -435,10 +435,10 @@ export function createTitanRenderer(view, { state }) {
     ctx.lineTo(W * 2, wallTop + H * 0.5); ctx.lineTo(-W, wallTop + H * 0.5); ctx.fill();
     ctx.restore();
 
-    // 거인
-    const near = ease(seg(t, 8.3, 11.0));
+    // 거인 (영상 모드에서는 실제 영상이 그 역할)
+    const near = videoMode() ? 0 : ease(seg(t, 8.3, 11.0));
     ctx.save(); cam.apply(ctx, W, H, near > 0 ? 0.6 : 0.38);
-    if (t < 8.4) {
+    if (t < 8.4 && !videoMode()) {
       const n = Math.min(thudN, 3);
       const sCur = lerpScale([0.9, 1, 1.35, 1.8][n]);
       const h = H * 0.07 * sCur;
@@ -483,6 +483,7 @@ export function createTitanRenderer(view, { state }) {
     if (black > 0) { ctx.fillStyle = `rgba(0,0,0,${black})`; ctx.fillRect(0, 0, W, H); }
   }
 
+  const videoMode = () => document.body.classList.contains('has-video');
   let scaleNow = 0.9, alphaNow = 0.1, thudN = 0;
   function lerpScale(target) { scaleNow += (target - scaleNow) * 0.12; return scaleNow; }
   function lerpAlpha(target) { alphaNow += (target - alphaNow) * 0.1; return alphaNow; }
@@ -494,7 +495,7 @@ export function createTitanRenderer(view, { state }) {
     // 원경 성벽 + 거인
     ctx.save(); cam.apply(ctx, W, H, 0.3);
     const h = H * 0.085;
-    drawTitan(ctx, W * 0.5, horizon - h * 2.05 + Math.sin(t * 0.8) * 1.5, h, { alpha: 1, rim: 1, eyesOn: 1, t });
+    if (!videoMode()) drawTitan(ctx, W * 0.5, horizon - h * 2.05 + Math.sin(t * 0.8) * 1.5, h, { alpha: 1, rim: 1, eyesOn: 1, t });
     if (Math.random() < 0.3) spawnSteam(W * 0.5 + (Math.random() < 0.5 ? -1 : 1) * h * 1.1, horizon - h * 0.2, h * 0.5);
     drawSteam(ctx);
     ctx.drawImage(wallTex, -W * 0.2, horizon - 2, W * 1.4, H * 0.2);
@@ -661,6 +662,7 @@ export function createTitanRenderer(view, { state }) {
   }
 
   return {
+    shake: () => ({ x: cam.sx * 0.6, y: cam.sy * 0.6 }),
     resize,
     enter(scene) {
       if (scene === 'intro') { titanStep = 0; thudN = 0; eyes = 0; scaleNow = 0.9; alphaNow = 0.1; dust.clear(); steam.clear(); cam.roll = 0; }
